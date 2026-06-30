@@ -1,0 +1,16 @@
+.login-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(1200px 500px at 0% 0%, rgba(13, 110, 110, 0.10), transparent),
+    radial-gradient(1000px 500px at 100% 100%, rgba(201, 168, 76, 0.10), transparent),
+    var(--bg);
+}
+.login-card { width: 100%; max-width: 400px; padding: 32px; }
+.login-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+.login-brand h2 { color: var(--teal); letter-spacing: 0.5px; }
+.login-tag { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); }
+.login-title { font-size: 18px; margin-bottom: 18px; }
+.login-submit { width: 100%; margin-top: 4px; }

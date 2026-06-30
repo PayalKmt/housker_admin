@@ -1,0 +1,127 @@
+/* HOUSEKER Admin design system (spec 13.2). Brand: teal / gold / navy. */
+:root {
+  --teal: #0d6e6e;
+  --teal-dark: #0a5757;
+  --teal-50: #e7f1f1;
+  --gold: #c9a84c;
+  --gold-dark: #a98a35;
+  --navy: #1a1a2e;
+  --bg: #f6f8f8;
+  --surface: #ffffff;
+  --border: #e3e8e8;
+  --text: #1a1a2e;
+  --text-muted: #6b7280;
+
+  /* status badge palette (spec 9.3 colour suggestions) */
+  --amber: #b7791f;
+  --amber-bg: #fdf3e2;
+  --green: #1f8a4c;
+  --green-bg: #e6f4ec;
+  --red: #c0392b;
+  --red-bg: #fbeae8;
+  --blue: #2563eb;
+  --blue-bg: #e8eefc;
+  --grey: #6b7280;
+  --grey-bg: #eef1f1;
+
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(26, 26, 46, 0.08), 0 1px 2px rgba(26, 26, 46, 0.04);
+  --sidebar-w: 244px;
+
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button { font-family: inherit; cursor: pointer; }
+
+h1, h2, h3, h4 { color: var(--navy); margin: 0; }
+
+/* ---- buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.15s, opacity 0.15s;
+}
+.btn-primary { background: var(--teal); color: #fff; }
+.btn-primary:hover { background: var(--teal-dark); }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--text-muted); border-color: var(--border); }
+.btn-ghost:hover { background: var(--teal-50); color: var(--teal); }
+
+/* ---- form ---- */
+.field { margin-bottom: 16px; }
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--navy);
+}
+.field input {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+}
+.field input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(13, 110, 110, 0.12);
+}
+
+/* ---- cards ---- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* ---- alerts ---- */
+.alert-error {
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1px solid #f3c9c4;
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+/* ---- status badges ---- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  line-height: 1.4;
+}
+.badge-amber { background: var(--amber-bg); color: var(--amber); }
+.badge-green { background: var(--green-bg); color: var(--green); }
+.badge-red { background: var(--red-bg); color: var(--red); }
+.badge-blue { background: var(--blue-bg); color: var(--blue); }
+.badge-grey { background: var(--grey-bg); color: var(--grey); }
