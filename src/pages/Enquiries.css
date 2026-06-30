@@ -1,0 +1,2 @@
+.clickable-row { cursor: pointer; }
+.clickable-row:hover { background: var(--teal-50); }

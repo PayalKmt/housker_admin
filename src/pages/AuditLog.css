@@ -1,0 +1,33 @@
+.action-tag {
+  font-size: 12px;
+  background: var(--grey-bg);
+  color: var(--navy);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.log-detail {
+  padding: 14px 16px;
+  background: var(--bg);
+  border-radius: var(--radius);
+}
+.log-detail p { margin: 0 0 10px; font-size: 13px; color: var(--text-muted); }
+
+.log-diff {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.log-diff strong { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+.log-diff pre {
+  margin: 0;
+  font-size: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px;
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
