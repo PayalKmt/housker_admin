@@ -96,7 +96,7 @@ function CreateEnquiryModal({ onCancel, onCreated }) {
   );
 }
 
-export default function Enquiries() {
+export default function Enquiries({ forceType } = {}) {
   const { can } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -109,7 +109,7 @@ export default function Enquiries() {
   // the params present on first render.
   const [filters, setFilters] = useState(() => {
     const status = searchParams.get('status');
-    return { status: status && ENQUIRY_STATUSES.includes(status) ? status : '', priority: '', type: '', search: '' };
+    return { status: status && ENQUIRY_STATUSES.includes(status) ? status : '', priority: '', type: forceType || '', search: '' };
   });
   const [creating, setCreating] = useState(false);
   const [openId, setOpenId] = useState(null);
@@ -121,7 +121,9 @@ export default function Enquiries() {
       const params = { page };
       if (filters.status) params.status = filters.status;
       if (filters.priority) params.priority = filters.priority;
-      if (filters.type) params.type = filters.type;
+      // forceType overrides the type filter — can't be changed by the user
+      params.type = forceType || filters.type || undefined;
+      if (!params.type) delete params.type;
       if (filters.search) params.search = filters.search;
       if (searchParams.get('range') === 'today') {
         const start = new Date();
@@ -139,7 +141,7 @@ export default function Enquiries() {
     } finally {
       setLoading(false);
     }
-  }, [filters, searchParams]);
+  }, [filters, searchParams, forceType]);
 
   // load() flips the loading flag synchronously so the spinner shows on every
   // filter/page change, not just the initial mount — an intentional fetch-on-deps
@@ -157,8 +159,8 @@ export default function Enquiries() {
     <div>
       <div className="page-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
         <div>
-          <h1>Unified Enquiry Center</h1>
-          <p className="page-sub">The master inbox for every enquiry from every source.</p>
+          <h1>{forceType === 'joint_development' ? 'Joint Development Enquiries' : 'Unified Enquiry Center'}</h1>
+          <p className="page-sub">{forceType === 'joint_development' ? 'Landowner partnership pipeline.' : 'The master inbox for every enquiry from every source.'}</p>
         </div>
         {can('enquiry:create') && (
           <button type="button" className="btn btn-primary" onClick={() => setCreating(true)}>+ New Enquiry</button>

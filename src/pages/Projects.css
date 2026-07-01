@@ -1,0 +1,9 @@
+.badge-blue { background: #dbeafe; color: #1d4ed8; }
+.badge-yellow { background: #fef3c7; color: #92400e; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.project-card { padding: 16px; }
+.project-card.inactive { opacity: 0.6; }
+.project-card.featured { border: 2px solid #f59e0b; }
+.project-card-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.project-card-head h3 { margin: 0; font-size: 1rem; }
+.project-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }

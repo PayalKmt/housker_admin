@@ -1,0 +1,6 @@
+.badge-green { background: var(--green-50); color: var(--green-700); }
+.badge-red { background: var(--red-50); color: var(--red-700); }
+.badge-yellow { background: #fef3c7; color: #92400e; }
+.badge-gray { background: var(--surface-2); color: var(--text-2); }
+.btn-danger { background: var(--red-50); color: var(--red-700); border: 1px solid var(--red-200); }
+.btn-danger:hover { background: var(--red-100); }

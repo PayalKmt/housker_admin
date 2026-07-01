@@ -1,0 +1,4 @@
+.stats-row { display: flex; gap: 16px; margin-bottom: 16px; }
+.stat-tile { padding: 16px 20px; min-width: 160px; }
+.stat-tile .metric-label { font-size: 0.75rem; color: var(--text-2); text-transform: uppercase; letter-spacing: .04em; }
+.stat-tile .metric-value { font-size: 1.6rem; font-weight: 700; display: block; margin-top: 4px; }

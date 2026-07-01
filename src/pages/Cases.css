@@ -1,0 +1,6 @@
+.badge-blue { background: #dbeafe; color: #1d4ed8; }
+.milestones { display: flex; flex-direction: column; gap: 6px; }
+.milestone { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; background: var(--surface-2); }
+.milestone select { margin-left: auto; font-size: 0.8rem; }
+.milestone-completed { opacity: 0.6; text-decoration: line-through; }
+.milestone-in_progress { border-left: 3px solid var(--accent); }
