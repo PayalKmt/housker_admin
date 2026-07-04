@@ -196,6 +196,16 @@ export default function Cases() {
             </div>
             <p className="field-hint">Service: {selected.serviceType || '—'} | Due: {selected.dueDate ? new Date(selected.dueDate).toLocaleDateString() : '—'}</p>
 
+            {selected.userId && (
+              <div className="drawer-section">
+                <strong>Customer</strong>
+                <p>{selected.userId.name || '—'}</p>
+                <p className="field-hint" style={{ margin: '2px 0 0' }}>
+                  {selected.userId.phone || '—'} · {selected.userId.email || '—'}
+                </p>
+              </div>
+            )}
+
             {can('case:update') && (CASE_STATUS_TRANSITIONS[selected.status] || []).length > 0 && (
               <div className="drawer-section">
                 <strong>Move to</strong>

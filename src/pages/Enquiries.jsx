@@ -159,8 +159,8 @@ export default function Enquiries({ forceType } = {}) {
     <div>
       <div className="page-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
         <div>
-          <h1>{forceType === 'joint_development' ? 'Joint Development Enquiries' : forceType === 'project' ? 'Project Enquiries' : 'Unified Enquiry Center'}</h1>
-          <p className="page-sub">{forceType === 'joint_development' ? 'Landowner partnership pipeline.' : forceType === 'project' ? 'Interest submitted by users against listed projects.' : 'The master inbox for every enquiry from every source.'}</p>
+          <h1>{forceType === 'project' ? 'Project Enquiries' : 'Unified Enquiry Center'}</h1>
+          <p className="page-sub">{forceType === 'project' ? 'Interest submitted by users against listed projects.' : 'The master inbox for every enquiry from every source.'}</p>
         </div>
         {can('enquiry:create') && (
           <button type="button" className="btn btn-primary" onClick={() => setCreating(true)}>+ New Enquiry</button>

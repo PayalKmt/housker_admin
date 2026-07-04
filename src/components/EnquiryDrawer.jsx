@@ -132,10 +132,11 @@ export default function EnquiryDrawer({ enquiryId, onClose, onChanged }) {
 
             <div className="drawer-section">
               <strong>Contact</strong>
-              <p>
-                {enquiry.guestInfo?.name || enquiry.userId?.name || '—'}
-                {enquiry.guestInfo?.phone && ` · ${enquiry.guestInfo.phone}`}
-                {enquiry.guestInfo?.email && ` · ${enquiry.guestInfo.email}`}
+              <p>{enquiry.guestInfo?.name || enquiry.userId?.name || enquiry.submittedData?.name || '—'}</p>
+              <p className="field-hint" style={{ margin: '2px 0 0' }}>
+                {(enquiry.guestInfo?.phone || enquiry.userId?.phone || enquiry.submittedData?.phone) || '—'}
+                {' · '}
+                {(enquiry.guestInfo?.email || enquiry.userId?.email || enquiry.submittedData?.email) || '—'}
               </p>
             </div>
 

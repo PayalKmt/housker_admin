@@ -23,7 +23,6 @@ export const NAV_SECTIONS = [
     items: [
       { to: '/projects', label: 'Projects', icon: 'building', perm: 'project:view' },
       { to: '/project-enquiries', label: 'Project Enquiries', icon: 'inbox', perm: 'enquiry:view_all', altPerm: 'enquiry:view_assigned' },
-      { to: '/joint-development', label: 'Joint Development', icon: 'handshake', perm: 'jd:view' },
     ],
   },
   {

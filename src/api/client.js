@@ -2,6 +2,10 @@ import axios from 'axios';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
 
+// Origin (no /api suffix) — for building absolute URLs to relative paths the API
+// returns, e.g. signed local-file URLs like `/api/files/:key`.
+export const API_ORIGIN = BASE_URL.replace(/\/api$/, '');
+
 const TOKENS_KEY = 'houseker.tokens';
 
 export const tokenStore = {

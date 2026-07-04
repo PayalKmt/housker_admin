@@ -17,7 +17,6 @@ const METRICS = [
   { label: 'Reports Pending Review', to: '/field-ops?approvalStatus=under_review', hint: 'Approve before publish', perm: 'field:view' },
   { label: 'Documents Pending Verification', to: '/documents?status=pending_review', hint: 'Document team', perm: 'document:view' },
   { label: 'Project Enquiries', to: '/project-enquiries', hint: 'Business development' },
-  { label: 'Joint Development Enquiries', to: '/joint-development', hint: 'Landowner pipeline' },
   { label: 'Payments Pending', to: '/payments?status=unpaid', hint: 'Outstanding invoices', perm: 'payment:view', statKey: 'paymentsPending' },
 ];
 

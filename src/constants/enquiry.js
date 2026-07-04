@@ -2,11 +2,11 @@
 // the backend re-validates every transition, this just drives form/filter options.
 
 export const ENQUIRY_TYPES = [
-  'service', 'project', 'joint_development', 'support', 'callback', 'referral', 'document_review',
+  'service', 'project', 'support', 'callback', 'referral', 'document_review',
 ];
 
 export const ENQUIRY_SOURCES = [
-  'user_service_request', 'project_interest', 'joint_development',
+  'user_service_request', 'project_interest',
   'support', 'callback', 'referral', 'document_review', 'admin_manual',
 ];
 

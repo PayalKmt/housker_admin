@@ -16,7 +16,6 @@ import Payments from './pages/Payments.jsx';
 import Projects from './pages/Projects.jsx';
 import ProjectEnquiries from './pages/ProjectEnquiries.jsx';
 import Settings from './pages/Settings.jsx';
-import JointDevelopment from './pages/JointDevelopment.jsx';
 
 export default function App() {
   return (
@@ -44,7 +43,6 @@ export default function App() {
         <Route path="projects" element={<Projects />} />
         <Route path="project-enquiries" element={<ProjectEnquiries />} />
         <Route path="settings" element={<Settings />} />
-        <Route path="joint-development" element={<JointDevelopment />} />
       </Route>
     </Routes>
   );

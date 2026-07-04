@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useAuth } from '../context/authContext.js';
-import { apiErrorMessage } from '../api/client.js';
+import { apiErrorMessage, API_ORIGIN } from '../api/client.js';
 import { listDocuments, getDocumentUrl, uploadDocument, updateDocument, deleteDocument } from '../api/documents.js';
 import './Documents.css';
 
@@ -22,6 +22,7 @@ export default function Documents() {
   const [file, setFile] = useState(null);
   const [uploadFields, setUploadFields] = useState({ category: 'other', caseId: '', remarks: '' });
   const [busy, setBusy] = useState(false);
+  const [selected, setSelected] = useState(null);
 
   const load = useCallback(async (page = 1) => {
     setLoading(true);
@@ -46,7 +47,10 @@ export default function Documents() {
   const openUrl = async (doc) => {
     try {
       const { url } = await getDocumentUrl(doc.id);
-      window.open(`http://localhost:5000${url}`, '_blank');
+      // Cloudinary-hosted documents already come back as a full URL — open as-is.
+      // Locally-stored documents come back as a relative signed `/api/files/...` path.
+      const absoluteUrl = /^https?:\/\//i.test(url) ? url : `${API_ORIGIN}${url}`;
+      window.open(absoluteUrl, '_blank');
     } catch (err) { setError(apiErrorMessage(err)); }
   };
 
@@ -122,7 +126,7 @@ export default function Documents() {
             {loading && <tr><td colSpan={6} className="empty-row">Loading…</td></tr>}
             {!loading && items.length === 0 && <tr><td colSpan={6} className="empty-row">No documents found.</td></tr>}
             {!loading && items.map((d) => (
-              <tr key={d.id}>
+              <tr key={d.id} style={{ cursor: 'pointer' }} onClick={() => setSelected(d)}>
                 <td>{d.originalName || '—'}</td>
                 <td>{d.category}</td>
                 <td>
@@ -139,10 +143,10 @@ export default function Documents() {
                 <td className="field-hint">{d.size ? `${(d.size / 1024).toFixed(1)} KB` : '—'}</td>
                 <td className="field-hint">{new Date(d.createdAt).toLocaleDateString()}</td>
                 <td className="row-actions">
-                  <button type="button" className="btn btn-ghost" onClick={() => openUrl(d)}>Preview</button>
+                  <button type="button" className="btn btn-ghost" onClick={(e) => { e.stopPropagation(); openUrl(d); }}>Preview</button>
                   {can('record:delete') && (
                     <button type="button" className="btn btn-ghost" style={{ color: 'var(--red-600)' }} disabled={busy}
-                      onClick={() => handleDelete(d)}>Delete</button>
+                      onClick={(e) => { e.stopPropagation(); handleDelete(d); }}>Delete</button>
                   )}
                 </td>
               </tr>
@@ -185,6 +189,45 @@ export default function Documents() {
                 <button type="submit" className="btn btn-primary" disabled={busy || !file}>Upload</button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {selected && (
+        <div className="modal-overlay drawer-overlay" onClick={() => setSelected(null)}>
+          <div className="drawer card" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="drawer-close" onClick={() => setSelected(null)}>×</button>
+            <div className="drawer-head">
+              <h2>{selected.originalName}</h2>
+              <span className={`badge ${STATUS_BADGE[selected.status] || 'badge-gray'}`}>{selected.status?.replace(/_/g, ' ')}</span>
+            </div>
+            <p className="field-hint">{selected.category} · {selected.size ? `${(selected.size / 1024).toFixed(1)} KB` : '—'}</p>
+
+            {selected.ownerUserId && (
+              <div className="drawer-section">
+                <strong>Customer</strong>
+                {typeof selected.ownerUserId === 'object' ? (
+                  <>
+                    <p>{selected.ownerUserId.name || '—'}</p>
+                    <p className="field-hint" style={{ margin: '2px 0 0' }}>
+                      {selected.ownerUserId.phone || '—'} · {selected.ownerUserId.email || '—'}
+                    </p>
+                  </>
+                ) : (
+                  <p className="field-hint">ID: {selected.ownerUserId}</p>
+                )}
+              </div>
+            )}
+
+            <div className="drawer-section">
+              <strong>Details</strong>
+              <p className="field-hint" style={{ margin: 0 }}>Uploaded: {new Date(selected.createdAt).toLocaleString()}</p>
+              {selected.remarks && <p className="field-hint" style={{ margin: '4px 0 0' }}>Remarks: {selected.remarks}</p>}
+            </div>
+
+            <div className="drawer-section">
+              <button type="button" className="btn btn-primary" onClick={() => { setSelected(null); openUrl(selected); }}>Preview File</button>
+            </div>
           </div>
         </div>
       )}
