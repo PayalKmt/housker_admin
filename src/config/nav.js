@@ -26,6 +26,12 @@ export const NAV_SECTIONS = [
     ],
   },
   {
+    title: 'Content',
+    items: [
+      { to: '/home-content', label: 'Home Content', icon: 'video', perm: 'settings:manage' },
+    ],
+  },
+  {
     title: 'People',
     items: [
       { to: '/users', label: 'Users', icon: 'users', perm: 'user:view' },

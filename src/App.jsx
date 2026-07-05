@@ -16,6 +16,7 @@ import Payments from './pages/Payments.jsx';
 import Projects from './pages/Projects.jsx';
 import ProjectEnquiries from './pages/ProjectEnquiries.jsx';
 import Settings from './pages/Settings.jsx';
+import HomeContent from './pages/HomeContent.jsx';
 
 export default function App() {
   return (
@@ -43,6 +44,7 @@ export default function App() {
         <Route path="projects" element={<Projects />} />
         <Route path="project-enquiries" element={<ProjectEnquiries />} />
         <Route path="settings" element={<Settings />} />
+        <Route path="home-content" element={<HomeContent />} />
       </Route>
     </Routes>
   );
