@@ -24,3 +24,11 @@ export async function toggleService(id) {
   const { data } = await api.patch(`/services/${id}/toggle`);
   return data;
 }
+
+export async function uploadServiceImage(id, target, file) {
+  const fd = new FormData();
+  fd.append('file', file);
+  fd.append('target', target);
+  const { data } = await api.post(`/services/${id}/upload`, fd);
+  return data;
+}

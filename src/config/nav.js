@@ -29,6 +29,7 @@ export const NAV_SECTIONS = [
     title: 'Content',
     items: [
       { to: '/home-content', label: 'Home Content', icon: 'video', perm: 'settings:manage' },
+      { to: '/services', label: 'Services', icon: 'cog', perm: 'settings:manage' },
     ],
   },
   {
@@ -49,7 +50,6 @@ export const NAV_SECTIONS = [
     title: 'Finance & Admin',
     items: [
       { to: '/payments', label: 'Payments', icon: 'card', perm: 'payment:view' },
-      { to: '/settings', label: 'Settings', icon: 'cog', perm: 'settings:manage' },
       { to: '/audit-logs', label: 'Audit Log', icon: 'clock', perm: 'audit:view' },
     ],
   },

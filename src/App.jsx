@@ -15,7 +15,7 @@ import Notifications from './pages/Notifications.jsx';
 import Payments from './pages/Payments.jsx';
 import Projects from './pages/Projects.jsx';
 import ProjectEnquiries from './pages/ProjectEnquiries.jsx';
-import Settings from './pages/Settings.jsx';
+import Services from './pages/Services.jsx';
 import HomeContent from './pages/HomeContent.jsx';
 
 export default function App() {
@@ -43,7 +43,7 @@ export default function App() {
         <Route path="payments" element={<Payments />} />
         <Route path="projects" element={<Projects />} />
         <Route path="project-enquiries" element={<ProjectEnquiries />} />
-        <Route path="settings" element={<Settings />} />
+        <Route path="services" element={<Services />} />
         <Route path="home-content" element={<HomeContent />} />
       </Route>
     </Routes>
