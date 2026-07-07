@@ -29,3 +29,10 @@ export async function toggleProjectFeatured(id) {
   const { data } = await api.patch(`/projects/${id}/toggle-featured`);
   return data;
 }
+
+export async function uploadProjectImage(id, file) {
+  const fd = new FormData();
+  fd.append('file', file);
+  const { data } = await api.post(`/projects/${id}/upload`, fd);
+  return data;
+}
