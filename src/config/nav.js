@@ -49,7 +49,6 @@ export const NAV_SECTIONS = [
   {
     title: 'Finance & Admin',
     items: [
-      { to: '/payments', label: 'Payments', icon: 'card', perm: 'payment:view' },
       { to: '/audit-logs', label: 'Audit Log', icon: 'clock', perm: 'audit:view' },
     ],
   },

@@ -12,7 +12,6 @@ import Documents from './pages/Documents.jsx';
 import FieldOps from './pages/FieldOps.jsx';
 import Messaging from './pages/Messaging.jsx';
 import Notifications from './pages/Notifications.jsx';
-import Payments from './pages/Payments.jsx';
 import Projects from './pages/Projects.jsx';
 import ProjectEnquiries from './pages/ProjectEnquiries.jsx';
 import Services from './pages/Services.jsx';
@@ -40,7 +39,6 @@ export default function App() {
         <Route path="field-ops" element={<FieldOps />} />
         <Route path="messaging" element={<Messaging />} />
         <Route path="notifications" element={<Notifications />} />
-        <Route path="payments" element={<Payments />} />
         <Route path="projects" element={<Projects />} />
         <Route path="project-enquiries" element={<ProjectEnquiries />} />
         <Route path="services" element={<Services />} />

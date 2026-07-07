@@ -4,7 +4,6 @@ import { useAuth } from '../context/authContext.js';
 import { getEnquiryStats } from '../api/enquiries.js';
 import { getUserStats } from '../api/users.js';
 import { getCaseStats } from '../api/cases.js';
-import { getPaymentStats } from '../api/payments.js';
 import './Dashboard.css';
 
 const METRICS = [
@@ -17,7 +16,6 @@ const METRICS = [
   { label: 'Reports Pending Review', to: '/field-ops?approvalStatus=under_review', hint: 'Approve before publish', perm: 'field:view' },
   { label: 'Documents Pending Verification', to: '/documents?status=pending_review', hint: 'Document team', perm: 'document:view' },
   { label: 'Project Enquiries', to: '/project-enquiries', hint: 'Business development' },
-  { label: 'Payments Pending', to: '/payments?status=unpaid', hint: 'Outstanding invoices', perm: 'payment:view', statKey: 'paymentsPending' },
 ];
 
 export default function Dashboard() {
@@ -55,14 +53,6 @@ export default function Dashboard() {
               .reduce((acc, [, v]) => acc + v, 0);
             setStats((s) => ({ ...s, activeCases: active }));
           })
-          .catch(() => {}),
-      );
-    }
-
-    if (can('payment:view')) {
-      fetches.push(
-        getPaymentStats()
-          .then((d) => setStats((s) => ({ ...s, paymentsPending: d.byStatus?.unpaid?.count ?? 0 })))
           .catch(() => {}),
       );
     }
